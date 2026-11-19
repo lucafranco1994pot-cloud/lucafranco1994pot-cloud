@@ -1,116 +1,148 @@
 # ATLAS — Software QA & Failure Analysis
 
-Open-source bug reproduction · Regression testing · Fix validation
+**Adversarial testing · Bug reproduction · Regression testing · Fix validation**
 
-I am transitioning into technical software quality assurance from a non-traditional background.
+I am transitioning into software quality assurance from a non-traditional background.
 
-Since October 2026, I have been investigating failures in open-source software, using AI-assisted development and testing workflows under human direction.
+Since October 2026, I have investigated failures in open-source software through AI-assisted code analysis and test execution, with human-directed problem framing, counterexamples, and evidence review.
 
-My focus is producing verifiable evidence: reproducible failure scenarios, controlled comparisons, regression tests, and clearly stated limitations.
+My focus is verifiable outcomes: a failure on an unchanged baseline, controlled comparisons, independent corroboration when available, and clear distinctions between proposed and merged fixes.
 
-## Selected Work
+## 10 Selected Case Studies
 
-### 1. OpenAI Agents SDK — Missing Guardrail Results
+These are **ten documented examples of my work**, not a claim that I personally wrote all fixes or that every report was accepted upstream. Each entry states my role, the outcome and the evidence boundary.
 
-**Role:** Original issue reporter
-**Status:** Fixed upstream — PR #5634 merged
+### 1. OpenAI Agents SDK — Completed guardrail results disappear
 
-* Reproduced a guardrail result-reporting defect in 20/20 affected observations in each of two tested tripwire-first configurations, with reverse-order controls.
-* Published a pinned Python reproducer and GitHub Actions evidence covering 80 trials.
-* Upstream fix merged as PR #5634 by a maintainer.
-* The reproduction concerns missing completed guardrail results, not a demonstrated bypass of the guardrail itself.
+**My role:** Original issue reporter  
+**Outcome:** Upstream fix merged in [PR #5634](https://github.com/openai/openai-agents-python/pull/5634) on 2026-11-09.
 
-Dates: Issue opened 2026-11-06; fix PR opened and merged 2026-11-09.
+- Reproduced missing sibling guardrail results in controlled tripwire-first tests, including reverse-order controls and public CI evidence.
+- A third-party contributor investigated and supplied a fix candidate; the upstream maintainer merged a fix.
+- **Boundary:** This is a missing completed-result reporting bug, **not** a demonstrated guardrail bypass.
 
-[Issue #5567](https://github.com/openai/openai-agents-python/issues/5567) · [Merged PR #5634](https://github.com/openai/openai-agents-python/pull/5634) · [Public CI evidence](https://github.com/openai/openai-agents-python/issues/5567)
+[Issue #5567 and evidence](https://github.com/openai/openai-agents-python/issues/5567)
 
-### 2. ib_async — Incorrect Order Cancellation
+### 2. OpenAI Agents SDK — Guardrail retry in streamed runs
 
-**Role:** Additional regression discovery and verification
-**Status:** Maintainer-confirmed correction for ib_async 3.0; release not independently verified
+**My role:** Independent reproducer and additional edge-case contributor; not original reporter  
+**Outcome:** Upstream fix merged in [PR #5644](https://github.com/openai/openai-agents-python/pull/5644) on 2026-11-09.
 
-* Identified an edge case remaining after an initial correction.
-* Reproduced incorrect cancellation following a repeated order-status callback using the project's simulated TWS test helpers.
-* The maintainer explicitly confirmed the additional finding and extended the correction with regression coverage.
-* The additional case was reproduced offline, not against a live TWS/Gateway session.
+- Identified a retry-boundary case after a parallel input guardrail had already rejected the request.
+- The original reporter reproduced my scenario on main, contrasted regular and streamed execution, and confirmed that the extra condition needed to be handled.
+- **Boundary:** Focused SDK reproduction; not evidence of a live production incident.
 
-Dates: Issue opened 2026-11-04; additional finding and maintainer confirmation 2026-11-04.
+[Issue #5469 and independent response](https://github.com/openai/openai-agents-python/issues/5469#issuecomment-6734056709)
 
-[Issue #243](https://github.com/ib-api-reloaded/ib_async/issues/243) · [Maintainer confirmation](https://github.com/ib-api-reloaded/ib_async/issues/243)
+### 3. CCXT — Incorrect executed quantities for Binance conditional orders
 
-### 3. OpenAI Agents SDK — Streamed Guardrail Retry
+**My role:** Original issue reporter  
+**Outcome:** Correction incorporated in merged batch [PR #31138](https://github.com/ccxt/ccxt/pull/31138), 2026-11-07.
 
-**Role:** Independent verification and additional edge-case discovery
-**Status:** Fixed upstream — PR #5644 merged
+- Reproduced wrong filled/remaining quantities in REST and WebSocket parsing using unchanged CCXT sources offline.
+- Another contributor independently reproduced the four cases against TypeScript sources and proposed a correction in PR #31079, which was closed rather than merged separately.
+- **Boundary:** Offline parsing evidence; no live exchange order or financial loss demonstrated.
 
-* Independently reproduced the original streamed-guardrail failure.
-* Identified an additional retry-boundary scenario after an input guardrail had already rejected the request.
-* The original reporter independently reproduced the additional case and extended the proposed correction.
-* The final merged fix includes a guardrail check before retry attempts.
+[Issue #31078 and confirmation](https://github.com/ccxt/ccxt/issues/31078#issuecomment-6547893269)
 
-Dates: Issue opened 2026-11-02; additional case published 2026-11-06; independent confirmation and fix merge 2026-11-09.
+### 4. Gainium — Failed reservation read incorrectly treated as zero
 
-[Issue #5469](https://github.com/openai/openai-agents-python/issues/5469) · [Merged PR #5644](https://github.com/openai/openai-agents-python/pull/5644)
+**My role:** Original issue reporter  
+**Outcome:** Maintainer confirmed correction in version **1.123.3**.
 
-### 4. CCXT — Incorrect Binance Execution Quantities
+- Used real MongoDB with injected read failures to show that a new-deal balance check could pass while existing reservations were unreadable.
+- The maintainer changed the result to **unknown** rather than zero and prevented new deals for that cycle.
+- **Boundary:** Balance-check code path; not a live exchange execution.
 
-**Role:** Original issue reporter
-**Status:** Independently reproduced; fix merged upstream via batch PR #31138
+[Issue #19 and maintainer confirmation](https://github.com/Gainium/main-app-sh/issues/19#issuecomment-6502248783)
 
-* Identified incorrect executed quantities in Binance USD-M algo-order REST and WebSocket normalization.
-* Tested the original parsing behavior offline using unmodified CCXT sources.
-* Another contributor confirmed the findings directly against TypeScript sources.
-* A separate contributor prepared fix PR #31079, which was later closed without a separate merge. Its correction was incorporated into merged batch PR #31138.
-* No live CCXT exchange session or financial loss was demonstrated.
+### 5. ib_async — Live order incorrectly marked cancelled
 
-Dates: Issue opened 2026-10-31; original fix PR opened 2026-10-31; batch PR opened and merged 2026-11-07; issue closed 2026-11-07.
+**My role:** Additional regression discovery on another reporter's issue  
+**Outcome:** Maintainer acknowledged the added case and reported a correction with regression tests for **ib_async 3.0**; release delivery was not independently verified.
 
-[Issue #31078](https://github.com/ccxt/ccxt/issues/31078) · [Original fix PR #31079](https://github.com/ccxt/ccxt/pull/31079) · [Merged batch PR #31138](https://github.com/ccxt/ccxt/pull/31138)
+- Found that a repeated order-status callback could invalidate an earlier proposed correction.
+- Maintainer `mattsta` expressly confirmed the additional issue, corrected the behavior, and added project regression tests.
+- **Boundary:** Tested offline with simulated TWS helpers, not against a live broker session.
 
-### 5. Gainium — Funding Reservation Failure
+[Issue #243 and maintainer response](https://github.com/ib-api-reloaded/ib_async/issues/243#issuecomment-6644286227)
 
-**Role:** Original issue reporter
-**Status:** Maintainer-confirmed fix, version 1.123.3
+### 6. Gainium — Kraken Futures cancellation under-counts fills
 
-* Tested against a real MongoDB instance with server-injected database failures.
-* Demonstrated that an unreadable reservation could be treated as zero, allowing the new-deal balance check to pass despite existing reservations.
-* Published controlled failure and recovery observations with GitHub Actions evidence.
-* The maintainer confirmed the defect and corrected the behavior.
-* Testing covered the application balance-check path, not live order placement or exchange execution.
+**My role:** Original issue reporter  
+**Outcome:** Maintainer confirmed fix **7d45d32**, exchange-connector version **1.27.22**.
 
-Dates: Issue opened and maintainer fix confirmed 2026-10-29.
+- Demonstrated an accounting error when executions happened before the cancellation event batch.
+- Proposed a lower-bound comparison that avoids double-counting executions already present in later snapshots.
+- Maintainer confirmed the offline reproduction and added regression cases.
+- **Boundary:** Real connector functions tested offline, not a live exchange execution.
 
-[Issue #19](https://github.com/Gainium/main-app-sh/issues/19) · [Maintainer confirmation](https://github.com/Gainium/main-app-sh/issues/19) · [Real MongoDB CI evidence](https://github.com/Gainium/main-app-sh/issues/19)
+[Issue #7 and maintainer confirmation](https://github.com/Gainium/exchange-connector-sh/issues/7#issuecomment-6486327493)
 
-### 6. LangGraph — Incomplete Recovery After Failure
+### 7. Gainium — Stop-loss split orders can remain unfilled
 
-**Role:** Candidate fix and regression validation; not the original issue reporter
-**Status:** Candidate tested, not merged upstream
+**My role:** Original issue reporter  
+**Outcome:** Maintainer confirmed fix in **1.129.3**, including a regression test.
 
-* Investigated incomplete task fan-out after recovery involving nested timeouts and checkpointing.
-* Prepared a candidate correction and targeted controls.
-* A separate contributor developed an independent regression test and reported that it failed on the baseline and passed against the candidate fix (3/3 cases).
-* The independent test PR #9708 was automatically closed without merge because of repository contribution requirements.
-* Candidate testing covers focused in-process recovery scenarios; broader recovery guarantees and full upstream regression coverage have not been established.
+- Flagged an accepted stop-loss configuration where limit slices might remain above a falling market without a timeout.
+- The correction rejects that configuration, normalizes previously stored settings, and adds a timeout and breached-floor handling.
+- **Boundary:** Runner-harness reproduction; not evidence of live trading losses.
 
-Dates: Issue opened 2026-10-29; public candidate and independent test PR published 2026-11-14; test PR closed without merge 2026-11-14.
+[Issue #20 and maintainer confirmation](https://github.com/Gainium/main-app-sh/issues/20#issuecomment-6980349218)
 
-[Issue #9484](https://github.com/langchain-ai/langgraph/issues/9484) · [Candidate branch](https://github.com/langchain-ai/langgraph/issues/9484) · [Independent test PR #9708](https://github.com/langchain-ai/langgraph/pull/9708)
+### 8. LangGraph — Stale result reused after crash recovery
 
-## Additional Public Work
+**My role:** Original issue reporter  
+**Outcome:** Independently reproduced by other contributors; intended recovery contract remains open.
 
-* [Anthropic Claude Agent SDK #1554](https://github.com/anthropics/claude-agent-sdk-python/issues/1554) — Cancellation during store.append() leaves the write outcome uncertain and bypasses on_error. Isolated offline reproduction; scope acknowledged by an earlier PR contributor. Open, no merged fix verified. Opened 2026-11-18; response 2026-11-18.
-* [OpenAI Agents SDK #6072](https://github.com/openai/openai-agents-python/issues/6072) — Approval-decision ordering can erase a previously recorded exact rejection. Independently confirmed in a focused context-level reproduction. Open. Opened 2026-11-18; independent confirmation 2026-11-18.
-* [OpenAI Codex #60491](https://github.com/openai/codex/issues/60491) — Additional offline validation of an existing concurrency report using test doubles and a local JSON-RPC subprocess. Not the original discovery; no live model or production Codex execution tested. Opened 2026-11-10; additional evidence posted 2026-11-17.
-* [LangGraph #9546](https://github.com/langchain-ai/langgraph/issues/9546) — Crash recovery can reuse a stale dependent result after an upstream task is retried. SQLite and process-restart evidence; independently reproduced by other contributors. Intended recovery contract remains open. Opened 2026-11-02; independent confirmations 2026-11-05 and 2026-11-06.
-* [Gainium Hyperliquid #8](https://github.com/Gainium/exchange-connector-sh/issues/8) — Incomplete fill lists can lead to under-reported fees. Maintainer-confirmed correction in exchange-connector 1.27.22. No captured live incomplete-fill response in the original report. Opened 2026-10-28; fix confirmed 2026-10-29.
-* [Gainium Kraken Futures #7](https://github.com/Gainium/exchange-connector-sh/issues/7) — Cancel/fill accounting could under-report executed quantity. Reproduced offline using real connector functions; maintainer-confirmed correction and regression tests in 1.27.22. Opened 2026-10-28; fix confirmed 2026-10-29.
-* [Gainium OKX #9](https://github.com/Gainium/websocket-connector-sh/issues/9) — WebSocket endpoint migration from port 8443 to 443. Report based on source inspection and the exchange announcement; maintainer-confirmed correction in websocket-connector 1.16.11. No live connection was performed for the original report. Opened 2026-10-28; fix confirmed 2026-10-29.
+- Demonstrated recovery in which an upstream task reruns but a dependent result from an older input is reused.
+- Other contributors reproduced the behavior with in-memory and SQLite savers, including a process-kill recovery path.
+- **Boundary:** No maintainer-approved correction or merged fix established.
+
+[Issue #9546 and independent reproduction](https://github.com/langchain-ai/langgraph/issues/9546#issuecomment-6694053005)
+
+### 9. LangGraph — Incomplete nested fan-out after resume
+
+**My role:** Candidate fix and regression validation; not original reporter  
+**Outcome:** Third-party regression test reported baseline failure and candidate success in **3/3 cases**; not merged upstream.
+
+- Investigated the combination of node timeout, child graph timeout and checkpoint-backed recovery.
+- Prepared a candidate correction that an independent contributor compared against a focused regression.
+- The contributor's test [PR #9708](https://github.com/langchain-ai/langgraph/pull/9708) was closed without merge under contribution requirements.
+- **Boundary:** Focused tests, not a general recovery guarantee.
+
+[Issue #9484 and independent test feedback](https://github.com/langchain-ai/langgraph/issues/9484#issuecomment-6874652091)
+
+### 10. Anthropic Claude Agent SDK — Cancellation leaves write outcome unknown
+
+**My role:** Original issue reporter  
+**Outcome:** A contributor to an earlier related PR acknowledged the uncovered scope and offered to review a regression; issue remains open.
+
+- Isolated the case where cancellation occurs **during** `store.append()`, after the write may already have committed.
+- Distinguished this from cancellation while waiting for the flush lock, which an earlier PR addressed.
+- **Boundary:** Offline reproduction; the reply was from a related contributor, **not an official Anthropic acceptance or a merged fix**.
+
+[Issue #1554 and contributor response](https://github.com/anthropics/claude-agent-sdk-python/issues/1554#issuecomment-6978438212)
+
+## Further Public Work
+
+The ten examples above are **a selection**, not a complete issue count.
+
+- [OpenAI Agents SDK #6072](https://github.com/openai/openai-agents-python/issues/6072) — Exact rejection overwritten by a later sticky approval; independently reproduced by third parties, with a candidate patch discussed. Open; no merged fix verified.
+- [OpenAI Codex #60491](https://github.com/openai/codex/issues/60491) — Additional independent *offline* validation of an existing concurrent-stream report; not my original discovery, and no live Codex production run demonstrated.
+- [Gainium Hyperliquid #8](https://github.com/Gainium/exchange-connector-sh/issues/8) — Incomplete fill pagination can under-report fees; maintainer-confirmed fix in exchange-connector **1.27.22**.
+- [Gainium OKX #9](https://github.com/Gainium/websocket-connector-sh/issues/9) — WebSocket endpoint/port migration; maintainer-confirmed correction in websocket-connector **1.16.11**, based on source and exchange announcement.
+- [OpenAI Agents SDK #5413](https://github.com/openai/openai-agents-python/issues/5413) — Approval decision reused across runs with the same call ID; reported and locally reproduced, but not presented as fixed upstream.
+- [CCXT #31080](https://github.com/ccxt/ccxt/issues/31080) — Stale position state after WebSocket reconnect; do not infer a merged fix without checking the linked resolution.
 
 ## Evidence Standards
 
-I distinguish original discoveries from independent reproductions, proposed fixes from merged fixes, and offline tests from production observations.
+I distinguish:
+- **Original finding** vs. **independent reproduction** vs. **additional regression discovery**.
+- **Maintainer confirmation** vs. **third-party contribution**.
+- **Candidate fix** vs. **merged upstream fix** vs. **released version**.
+- **Offline tests** vs. **production observations**.
 
-AI tools assist with code analysis, test creation, and execution. Their use is disclosed rather than represented as unaided implementation.
+AI tools assist with code analysis, test creation and execution. I direct the investigations, develop the counterexamples, and review the evidence; I do not present AI-generated implementation as unaided programming.
 
-My goal is not to maximize the number of reported issues. It is to make software failures understandable, reproducible, and testable.
+**Professional goal:** Software quality assurance, adversarial testing and AI-assisted failure analysis.
