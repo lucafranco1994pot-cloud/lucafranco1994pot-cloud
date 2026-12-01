@@ -1,16 +1,36 @@
 # Luca Franco · ATLAS
 
-**Independent verification & failure analysis**
+**Independent Verification · AI Reliability · Security & Mathematical Research**
 
-I look for the gap between what a system *claims*, what its tests *verify*, and what is *actually true*.
+I look for the gap between what a system *claims*, what its tests *verify*, and what is *actually true*. ATLAS is my AI-assisted verification system: I turn suspected failures into reproducible evidence.
 
-ATLAS is my verifier: an AI-assisted process that turns a suspicion into a reproducible check. I use it on agent frameworks, trading systems, test suites, AI benchmarks and mathematical conjectures.
+## Results since late September 2026
 
-47 public issues in 20 organisations since late September 2026 · 15 closed as completed · credited in 6 merged OpenAI pull requests · [browse all reports](https://github.com/search?q=author%3Alucafranco1994pot-cloud+is%3Aissue&type=issues&s=created&o=desc)
+- **Overall:** 47 public issues across 20 organisations · 15 closed as completed · [browse all reports](https://github.com/search?q=author%3Alucafranco1994pot-cloud+is%3Aissue&type=issues&s=created&o=desc)
+- **Security:** 2 confirmed and fixed security findings at OpenAI and Gainium (26 Nov – 1 Dec 2026), counted separately from the issues above.
+- **OpenAI:** Explicit recognition in 6 merged pull requests (29 Nov – 1 Dec 2026).
+- **Mathematics:** Google DeepMind formal-conjectures – counterexamples reported 22 Nov, correction merged 29 Nov 2026. Further investigations in SymPy.
+- **AI evaluation:** OpenAI frontier-evals, Epoch AI and Scale AI – reported evaluation and verification gaps.
+- **Agent reliability:** crewAI, LangGraph, Anthropic and the OpenAI Agents SDK – retry, resume, state and execution-correctness reports.
+- **Trading infrastructure:** CCXT, Gainium and ib_async – order-accounting, risk-management and execution reports. Six Gainium issues closed as completed.
+- **Language runtime:** CPython – failed log rollover drops records and deletes backups; triaged as a bug.
 
 ---
 
-## OpenAI Agents SDK – credited in 6 merged fixes (29 Nov – 1 Dec 2026)
+## Security Research — Confirmed & Fixed
+
+| Organisation | Reported | Confirmed & fixed | Recognition |
+|---|---|---|---|
+| OpenAI — Agents SDK for JavaScript | 28 Nov 2026 | 1 Dec 2026 | Public acknowledgment by OpenAI Security · [release 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents-core%400.23.1) |
+| Gainium — Incorrect Authorization (CWE-863) | By 26 Nov 2026 | 26 Nov 2026 · fixed in 1.134.13 | Moderate severity · [published security advisory](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) |
+
+2 confirmed security findings · 2 organisations · 2 released fixes. These are counted separately from the public issues above.
+
+Responsibly disclosed through controlled, offline verification.
+
+---
+
+## OpenAI Agents SDK — Merged Fixes & Recognition (29 Nov – 1 Dec 2026)
 
 | Issue | My part | Merged fix | Report → fix | Credit in the merged PR / closing comment |
 |---|---|---|---|---|
@@ -22,7 +42,7 @@ ATLAS is my verifier: an AI-assisted process that turns a suspicion into a repro
 
 Earlier: [#5567](https://github.com/openai/openai-agents-python/issues/5567) – a completed guardrail result was missing from the run data; reported 6 Nov 2026, fix [#5634](https://github.com/openai/openai-agents-python/pull/5634) merged 9 Nov 2026 (3 days).
 
-**Why this matters:** two of these reports are about *tests that still pass when the code is broken*. I showed it by breaking the behaviour on purpose and checking that the test still passed. The maintainers repeated that check before merging (see the test plans of #6271 and #6276).
+**Why this matters:** two reports concern *tests that still pass when the code is broken*. I showed this by breaking the behaviour on purpose. The maintainers repeated the check before merging (see the test plans of #6271 and #6276).
 
 ---
 
@@ -48,7 +68,7 @@ Earlier: [#5567](https://github.com/openai/openai-agents-python/issues/5567) –
 - I design the investigation: expected behaviour, the counterexample, and what counts as evidence. AI tools implement and run it – I do not hand-write the code.
 - Every report separates **tested**, **read from code** and **assumption**, and names its limits.
 - I keep own findings apart from reproductions, open pull requests apart from merged fixes, and numerical evidence apart from proofs.
-- I follow coordinated disclosure. Confidential security findings are not part of this public portfolio.
+- Coordinated disclosure: confidential security findings are not part of this public portfolio.
 
 ## Looking for
 
