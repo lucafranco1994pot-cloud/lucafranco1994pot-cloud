@@ -2,60 +2,102 @@
 
 Independent Verification · AI Reliability · Evaluation Integrity
 
-Finding failures that existing tests and evaluations miss.
+Finding failures that existing tests, evaluations and verification systems miss.
+
+I investigate the gap between what a system claims to guarantee and what its evidence actually supports.
 
 ## Track record
 
-| Achievement | Result |
+| Public contributions | Result |
 | --- | ---: |
 | OpenAI merged PRs explicitly crediting my work | 6 in 42 hours |
 | Public issue reports | 46 |
-| Repositories investigated through public reports | 23 |
-| Public issues closed as completed | 19 |
+| Repositories | 23 |
+| Repository owner namespaces | 19 |
+| Issues closed as completed | 19 |
 
 Snapshot: December 2, 2026.
 
-## Selected impact
+## Selected upstream impact
 
-| Project | Contribution | Evidence |
+| Project | My contribution | Outcome |
 | --- | --- | --- |
-| OpenAI | Regression test that detects previously missed failures | [Merged #6271](https://github.com/openai/openai-agents-python/pull/6271) |
-| OpenAI | Incorrect usage attribution in parallel agent traces | [Merged #6323](https://github.com/openai/openai-agents-python/pull/6323) |
-| OpenAI | Ineffective test assertion | [Merged #6276](https://github.com/openai/openai-agents-python/pull/6276) |
-| OpenAI | Approval-state consistency | [Merged #6237](https://github.com/openai/openai-agents-python/pull/6237) |
-| OpenAI | Guardrail result completeness | [Merged #5634](https://github.com/openai/openai-agents-python/pull/5634) |
-| Google DeepMind | Counterexamples to a formalized conjecture | [Merged #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
+| OpenAI | Demonstrated that existing cancellation tests passed despite deliberately broken behavior | [Merged #6271](https://github.com/openai/openai-agents-python/pull/6271) |
+| OpenAI | Diagnosed incorrect token usage attribution between parallel agents | [Merged #6323](https://github.com/openai/openai-agents-python/pull/6323) |
+| OpenAI | Identified an always-true test assertion and demonstrated its weakness | [Merged #6276](https://github.com/openai/openai-agents-python/pull/6276) |
+| OpenAI | Identified inconsistent approval-state behavior and verified candidate fixes | [Merged #6237](https://github.com/openai/openai-agents-python/pull/6237) |
+| OpenAI | Identified missing guardrail results in run data | [Merged #5634](https://github.com/openai/openai-agents-python/pull/5634) |
+| OpenAI | Independently reproduced a reported defect and compared alternative patches | [Merged #6258](https://github.com/openai/openai-agents-python/pull/6258) |
+| OpenAI | Compared proposed fixes across multiple configurations | [Merged #6288](https://github.com/openai/openai-agents-python/pull/6288) |
+| Google DeepMind | Reported two mathematical counterexamples; another contributor formalized the disproof in Lean | [Merged #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
 
-## Upstream recognition
+## 42 hours of upstream recognition
 
-Six OpenAI PRs explicitly credited my verification contributions between November 30 and December 2, 2026.
+Between November 30 and December 2, 2026, six OpenAI pull requests explicitly credited my reports, reproductions, diagnoses or verification work.
 
 [#6258](https://github.com/openai/openai-agents-python/pull/6258) · [#6271](https://github.com/openai/openai-agents-python/pull/6271) · [#6276](https://github.com/openai/openai-agents-python/pull/6276) · [#6288](https://github.com/openai/openai-agents-python/pull/6288) · [#6298](https://github.com/openai/openai-agents-python/pull/6298) · [#6323](https://github.com/openai/openai-agents-python/pull/6323)
 
-## Current investigations
+Recognition includes identifying ineffective tests, proposing regression checks, diagnosing runtime discrepancies and independently comparing patches.
 
-- OpenAI Research: [Statistical significance and evaluation consistency](https://github.com/openai/hallucinations-paper-experiments/issues/2)
-- TypeORM: [Calendar date integrity](https://github.com/typeorm/typeorm/issues/13134)
-- Mathematics: [Smaller finite completion bound](https://github.com/gr-mk/covering-minimum-modulus-44/issues/1)
-- OpenAI Frontier Evals: [Cost accounting](https://github.com/openai/frontier-evals/issues/185) · [Input budgeting](https://github.com/openai/frontier-evals/issues/186)
+## Research & investigations
 
-## Research areas
+### AI systems and agent reliability
 
-AI systems: OpenAI · Anthropic · crewAI · LangGraph
+| Project | Investigation |
+| --- | --- |
+| OpenAI | Agent usage attribution |
+| Anthropic | Persistence and cancellation consistency |
+| crewAI | Retry consistency · Checkpoint replay · Checkpoint retention |
+| LangGraph | Crash recovery and stale results |
 
-Evaluation: OpenAI Frontier Evals · Epoch AI · Scale AI
+### Scientific evaluation and benchmark integrity
 
-Mathematics: Google DeepMind · SymPy
+| Project | Investigation |
+| --- | --- |
+| OpenAI Research | Statistical significance markings and abstention detection in published experiments |
+| OpenAI Frontier Evals | Incomplete cost accounting · Context-budget handling |
+| Epoch AI | Consistency between mathematical conjectures and accepted formal statements |
+| Scale AI | Underspecified SWE-bench Pro tasks |
 
-Software reliability: CPython · TypeORM · CCXT · Gainium · ib_async
+### Mathematics and formal verification
 
-## ATLAS
+| Project | Investigation |
+| --- | --- |
+| Google DeepMind | Counterexamples · Numerical evidence · Formalization consistency |
+| Modulus-44 research | Proposed reduction of a finite completion bound |
+| Optimization Problems | Independent computational checks of an existing mathematical construction |
+| SymPy | Symbolic equation-solving discrepancy |
 
-My independent, AI-assisted verification project.
+### Software and data integrity
 
-Investigation design, failure analysis, reproducible evidence and independent validation of proposed fixes. Upstream patches are credited to their respective authors.
+| Project | Investigation |
+| --- | --- |
+| CPython | Log rotation and data preservation |
+| TypeORM | Calendar date round-trip inconsistency · Upstream candidate fix |
+| CCXT | Order cost calculation · Filled quantity consistency |
+| ib_async | Request error handling · Missing financial data |
+| Gainium | Public software reliability reports |
 
-[Explore all public reports](https://github.com/search?q=author%3Alucafranco1994pot-cloud+is%3Aissue+is%3Apublic&type=issues)
+Investigations listed above include open reports, preliminary findings and completed cases. They are not all externally confirmed.
+
+## ATLAS — Independent verification project
+
+My AI-assisted research focuses on:
+
+* Software correctness and failure analysis
+* Regression testing and test effectiveness
+* Independent reproduction and patch validation
+* Scientific evaluation and measurement integrity
+* Mathematical counterexamples and formalization consistency
+* Reproducible evidence and precise limitations
+
+I define investigation goals, expected behavior and evidence requirements, using AI tools for implementation and execution.
+
+I distinguish original findings from independent reproductions, preliminary results from verified outcomes, and my contributions from upstream implementations by other authors.
+
+## Public evidence
+
+[All issue reports](https://github.com/search?q=author%3Alucafranco1994pot-cloud+is%3Aissue+is%3Apublic&type=issues) · [Pull request involvement](https://github.com/search?q=involves%3Alucafranco1994pot-cloud+is%3Apr+is%3Apublic&type=pullrequests)
 
 ---
 
